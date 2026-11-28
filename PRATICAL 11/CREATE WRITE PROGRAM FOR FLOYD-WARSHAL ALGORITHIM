@@ -1,0 +1,31 @@
+
+# Floyd-Warshall Algorithm
+
+INF = float('inf')
+
+n = int(input("Enter number of vertices: "))
+
+print("Enter adjacency matrix (use 999 for infinity):")
+
+graph = []
+for i in range(n):
+    row = list(map(int, input().split()))
+    graph.append([INF if x == 999 else x for x in row])
+
+# Floyd-Warshall Algorithm
+for k in range(n):
+    for i in range(n):
+        for j in range(n):
+            graph[i][j] = min(
+                graph[i][j],
+                graph[i][k] + graph[k][j]
+            )
+
+print("\nShortest Distance Matrix:")
+for row in graph:
+    for value in row:
+        if value == INF:
+            print("INF", end=" ")
+        else:
+            print(value, end=" ")
+    print()
