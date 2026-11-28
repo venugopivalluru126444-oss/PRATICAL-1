@@ -1,0 +1,34 @@
+
+# Travelling Salesman Problem using Dynamic Programming
+
+from functools import lru_cache
+
+n = int(input("Enter number of cities: "))
+
+print("Enter cost matrix:")
+cost = []
+for i in range(n):
+    cost.append(list(map(int, input().split())))
+
+@lru_cache(None)
+def tsp(city, visited):
+    if visited == (1 << n) - 1:
+        return cost[city][0]
+
+    ans = float('inf')
+
+    for next_city in range(n):
+        if not (visited & (1 << next_city)):
+            ans = min(
+                ans,
+                cost[city][next_city] +
+                tsp(next_city, visited | (1 << next_city))
+            )
+
+    return ans
+
+if n == 1:
+    print("Minimum Cost:", 0)
+else:
+    result = tsp(0, 1)
+    print("Minimum Travelling Cost:", result)
